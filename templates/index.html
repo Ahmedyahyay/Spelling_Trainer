@@ -1,0 +1,153 @@
+<!--
+index.html
+Description: Main frontend for Spelling Trainer web app. UI for spelling/typing practice.
+Created: 2025-09-19
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Spelling Trainer</title>
+        <!-- Tailwind via CDN for a modern, responsive UI -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+        <body class="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800 font-inter">
+        <header class="bg-white/60 backdrop-blur sticky top-0 z-30 shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="rounded-md bg-indigo-600 text-white px-3 py-2 font-semibold">ST</div>
+                    <div>
+                        <h1 class="text-lg font-semibold">Spelling Trainer</h1>
+                        <p class="text-sm text-slate-500">Practice spelling, custom text, and typing speed</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex gap-4 items-center">
+                    <a href="#spelling" class="text-slate-600 hover:text-indigo-600">Spelling Practice</a>
+                    <a href="#custom" class="text-slate-600 hover:text-indigo-600">Custom Text</a>
+                    <a href="#typing" class="text-slate-600 hover:text-indigo-600">Typing Speed</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="p-2 rounded-md border">Menu</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+            <section class="bg-white rounded-2xl shadow p-6 lg:p-10">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold">Practice and improve your spelling</h2>
+                        <p class="mt-2 text-slate-600">Small focused parts, real-time highlighting, instant corrections, and typing speed training — all responsive for mobile and desktop.</p>
+                        <div class="mt-4 flex gap-3">
+                            <a href="#spelling" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md shadow hover:scale-105 transition">Start Spelling Practice</a>
+                            <a href="#typing" class="inline-flex items-center px-4 py-2 border rounded-md hover:bg-slate-50 transition">Try Typing Speed</a>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-96 bg-indigo-50 border border-indigo-100 rounded-lg p-4">
+                        <h3 class="text-sm font-semibold text-indigo-700">Tip</h3>
+                        <p class="mt-2 text-sm text-slate-600">Break articles into small parts (8–12 words) to focus on spelling. Use custom text to practice your own material.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spelling Practice -->
+            <section id="spelling" class="bg-white rounded-2xl shadow p-6 lg:p-8">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="w-full lg:w-72">
+                        <h3 class="text-lg font-semibold">Articles</h3>
+                        <p class="text-sm text-slate-500 mt-1">Select an article and practice in small parts.</p>
+                        <div id="articleList" class="mt-4 flex flex-col gap-2"></div>
+                    </div>
+
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 id="practiceTitle" class="text-xl font-semibold">Select an article to begin</h4>
+                                <p id="practiceSubtitle" class="text-sm text-slate-500 mt-1">Parts will appear here for focused practice.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="prevPartBtn" class="px-3 py-2 border rounded-md bg-white hover:bg-slate-50">Prev</button>
+                                <button id="nextPartBtn" class="px-3 py-2 rounded-md bg-indigo-600 text-white hover:opacity-95">Next</button>
+                            </div>
+                        </div>
+
+                        <div id="practiceArea" class="mt-4 bg-slate-50 rounded-lg p-6 min-h-[160px]">
+                            <div id="targetText" class="prose max-w-none text-lg text-slate-800 leading-snug"></div>
+                            <div class="mt-4">
+                                <input id="practiceInput" class="w-full rounded-md border p-3 focus:outline-none focus:ring-2 focus:ring-indigo-300" placeholder="Type here to practice spelling..." autocomplete="off">
+                                <div id="corrections" class="mt-2 text-sm text-rose-600"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-sm text-slate-500">Real-time highlighting: correct words show green, mistakes show red with the suggested correction below.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Custom Text Practice -->
+            <section id="custom" class="bg-white rounded-2xl shadow p-6 lg:p-8">
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1">
+                        <h3 class="text-lg font-semibold">Custom text</h3>
+                        <p class="text-sm text-slate-500 mt-1">Paste any text you'd like to practice and press Start.</p>
+                        <textarea id="customText" rows="8" class="mt-3 w-full rounded-md border p-3" placeholder="Paste or type custom text here..."></textarea>
+                        <div class="mt-3 flex gap-3">
+                            <button id="startCustomBtn" class="px-4 py-2 bg-indigo-600 text-white rounded-md">Start Practice</button>
+                            <button id="clearCustomBtn" class="px-4 py-2 border rounded-md">Clear</button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-lg font-semibold">Custom practice</h4>
+                        <div id="customPracticeArea" class="mt-4 bg-slate-50 rounded-lg p-6 min-h-[160px]">
+                            <div id="customTargetText" class="prose max-w-none text-lg text-slate-800 leading-snug"></div>
+                            <div class="mt-4">
+                                <input id="customPracticeInput" class="w-full rounded-md border p-3 focus:outline-none focus:ring-2 focus:ring-indigo-300" placeholder="Type here to practice custom text..." autocomplete="off">
+                                <div id="customCorrections" class="mt-2 text-sm text-rose-600"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typing Speed Practice -->
+            <section id="typing" class="bg-white rounded-2xl shadow p-6 lg:p-8">
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold">Typing speed</h3>
+                        <p class="text-sm text-slate-500 mt-1">Measure WPM and accuracy. Start typing to begin the timer.</p>
+                        <div class="mt-4 flex flex-col gap-3">
+                            <select id="passageSelect" class="rounded-md border p-2">
+                                <option value="sample1">Sample passage: Short story</option>
+                                <option value="sample2">Sample passage: About speed</option>
+                            </select>
+                            <button id="resetTypingBtn" class="px-4 py-2 border rounded-md">Reset</button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <div id="typingArea" class="bg-slate-50 rounded-lg p-6">
+                            <div id="typingTarget" class="prose max-w-none text-lg text-slate-800 leading-relaxed"></div>
+                            <textarea id="typingInput" rows="4" class="mt-4 w-full rounded-md border p-3" placeholder="Type the passage above to start the test..."></textarea>
+                            <div id="typingStats" class="mt-3 flex gap-6 text-sm text-slate-600">
+                                <div>Time: <span id="timeDisplay">0.0s</span></div>
+                                <div>WPM: <span id="wpmDisplay">0</span></div>
+                                <div>Accuracy: <span id="accDisplay">100%</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="text-center text-sm text-slate-500 py-6">Made with care — responsive and modern UI. <a href="#" class="text-indigo-600">Privacy</a></footer>
+        </main>
+
+        <script src="/static/js/main.js"></script>
+    </body>
+</html>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

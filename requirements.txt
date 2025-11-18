@@ -1,0 +1,6 @@
+# requirements.txt
+# Description: Python dependencies for Spelling Trainer web app
+# Created: 2025-09-19
+
+Flask>=2.2
+Flask-CORS>=3.0
